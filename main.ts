@@ -11,6 +11,10 @@ import { join } from "node:path";
 const ENTRY =
   "v1.2.3 \u2014 Smoke detector low-battery chirp (BUG-0317): chirps every 43 seconds from 3:17 a.m. Fix: removed the battery. Fire safety is now a known issue.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+function resolveOutDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+const outDir = resolveOutDir();
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
